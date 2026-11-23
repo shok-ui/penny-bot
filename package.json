@@ -1,0 +1,35 @@
+{
+  "name": "penny-bot",
+  "version": "1.0.0",
+  "description": "Personal finance Telegram bot: expense and income tracking, monthly budgets, period reports and CSV export.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "finance",
+    "expenses",
+    "budget",
+    "grammy",
+    "mongodb"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.5",
+    "grammy": "^1.30.0",
+    "mongodb": "^6.10.0",
+    "pino": "^9.5.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.2"
+  }
+}

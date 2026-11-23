@@ -1,0 +1,20 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      MONGODB_URI: mongodb://mongo:27017/penny
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DIGEST_HOUR_UTC: ${DIGEST_HOUR_UTC:-20}
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
