@@ -1,5 +1,7 @@
 # Penny — Personal Finance Bot for Telegram
 
+![Penny banner](assets/banner.png)
+
 Track expenses and income in seconds, keep monthly budgets under control, and get clear reports without leaving Telegram. Built with Node.js, grammY and MongoDB.
 
 ![CI](https://github.com/shok-ui/penny-bot/actions/workflows/ci.yml/badge.svg)
