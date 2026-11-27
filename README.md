@@ -16,6 +16,7 @@ Track expenses and income in seconds, keep monthly budgets under control, and ge
 - **Monthly budgets per category** — progress bars, a "close to the limit" hint at 80% and an over-budget warning right after the expense that crosses the line
 - **Period reports** — today, last 7 days, this month or last month: expenses, income, net balance, per-day average and a top-category breakdown rendered as aligned bars
 - **Transaction browser** — paginated lists with per-row delete plus `/undo` for the last record
+- **Note search** — `/search <keyword>` finds transactions whose note contains the keyword, case-insensitive and newest first
 - **CSV export** — the most recent 1,000 transactions as a downloadable document
 - **Settings** — display currency (8 options), IANA timezone and an optional daily digest with the month so far
 - **Engineering baseline** — money stored as integer minor units, timezone-aware period math, server-side MongoDB aggregation, structured logging with pino, graceful shutdown and a central error handler
@@ -27,6 +28,7 @@ Track expenses and income in seconds, keep monthly budgets under control, and ge
 | `/add [amount note]` | Record an expense or income |
 | `/expenses` | Browse recent expenses (paginated, deletable) |
 | `/income` | Browse recent income |
+| `/search <keyword>` | Find transactions whose note contains the keyword |
 | `/report` | Totals and category breakdown for a period |
 | `/budget` | Monthly category budgets with progress bars |
 | `/undo` | Revert the last transaction |

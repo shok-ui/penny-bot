@@ -22,6 +22,22 @@ export function createTransactionRepo(collections) {
       .toArray();
   }
 
+  /**
+   * Newest-first transactions whose note contains the given keyword,
+   * matched case-insensitively. The keyword is treated literally, so
+   * characters like "+" or "?" in a note never act as regex operators.
+   */
+  async function search(userId, query, { limit = 20 } = {}) {
+    const keyword = String(query ?? '').trim();
+    if (!keyword) return [];
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return transactions
+      .find({ userId, note: { $regex: escaped, $options: 'i' } })
+      .sort({ occurredAt: -1, _id: -1 })
+      .limit(Math.max(1, Math.min(limit, 50)))
+      .toArray();
+  }
+
   async function count(userId, type = null) {
     const query = { userId };
     if (type) query.type = type;
@@ -94,5 +110,5 @@ export function createTransactionRepo(collections) {
     return totals;
   }
 
-  return { insert, list, count, findLast, deleteById, expenseTotalsByCategory, totalsByType };
+  return { insert, list, search, count, findLast, deleteById, expenseTotalsByCategory, totalsByType };
 }

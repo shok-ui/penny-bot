@@ -2,6 +2,7 @@ import { Bot, session } from 'grammy';
 import { registerCommandHandlers } from './handlers/commands.js';
 import { registerAddHandlers } from './handlers/add.js';
 import { registerListHandlers } from './handlers/list.js';
+import { registerSearchHandlers } from './handlers/search.js';
 import { registerReportHandlers } from './handlers/report.js';
 import { registerBudgetHandlers } from './handlers/budget.js';
 import { registerSettingsHandlers } from './handlers/settings.js';
@@ -37,6 +38,7 @@ export function createBot(token, services) {
   registerCommandHandlers(bot, services);
   registerAddHandlers(bot, services);
   registerListHandlers(bot, services);
+  registerSearchHandlers(bot, services);
   registerReportHandlers(bot, services);
   registerBudgetHandlers(bot, services);
   registerSettingsHandlers(bot, services);

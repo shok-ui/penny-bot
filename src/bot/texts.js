@@ -26,6 +26,7 @@ export function helpText() {
     '/add [amount note] - record an expense or income',
     '/expenses - browse recent expenses',
     '/income - browse recent income',
+    '/search <keyword> - find transactions by note',
     '/report - totals for a period',
     '/budget - monthly category budgets',
     '/undo - revert your last transaction',
@@ -86,6 +87,26 @@ export function listHeader(type, page, pages, total) {
   return `<b>${title}</b> - ${total} record${total === 1 ? '' : 's'} (page ${
     page + 1
   } of ${pages})`;
+}
+
+/** Heading for a /search result list. */
+export function searchHeader(query, total, limit) {
+  const suffix = total === limit ? '+' : '';
+  return `<b>Search "${escapeHtml(query)}"</b> - ${total} match${
+    total === 1 ? '' : 'es'
+  }${suffix}`;
+}
+
+export function searchUsageText() {
+  return 'Send the keyword to look for in notes.\nExample: <code>/search coffee</code>';
+}
+
+export function searchTooShortText() {
+  return 'The keyword needs at least 2 characters.';
+}
+
+export function searchEmptyText(query) {
+  return `No transactions with "${escapeHtml(query)}" in the note.`;
 }
 
 export function emptyListText(type) {
