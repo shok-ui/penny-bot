@@ -14,7 +14,7 @@ Track expenses and income in seconds, keep monthly budgets under control, and ge
 - **Fast capture with a forgiving amount parser** — currency symbols, comma grouping, decimal commas, `k`/`m` suffixes and Persian/Arabic digits are normalized automatically: `/add 12.50 coffee`, `/add 3k groceries`, `/add 12,50 sandwich`
 - **Guided flow with inline keyboards** — expense or income, paginated category picker, optional note on every record
 - **Monthly budgets per category** — progress bars, a "close to the limit" hint at 80% and an over-budget warning right after the expense that crosses the line
-- **Period reports** — today, last 7 days, this month or last month: expenses, income, net balance, per-day average and a top-category breakdown rendered as aligned bars
+- **Period reports** — today, last 7 days, this month or last month: expenses, income, net balance, per-day average and a top-category breakdown rendered as aligned bars; while a period is still running, a pace-based projection shows where spending is heading by period end
 - **Transaction browser** — paginated lists with per-row delete plus `/undo` for the last record
 - **Note search** — `/search <keyword>` finds transactions whose note contains the keyword, case-insensitive and newest first
 - **CSV export** — the most recent 1,000 transactions as a downloadable document

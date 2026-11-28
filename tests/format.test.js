@@ -81,6 +81,48 @@ test('renderReport handles empty periods without a breakdown', () => {
   assert.ok(!text.includes('<pre>'));
 });
 
+test('renderReport projects end-of-period spending while days remain', () => {
+  const text = renderReport({
+    label: 'November 2026',
+    expenseMinor: 10000,
+    incomeMinor: 25000,
+    count: 4,
+    byCategory: [{ _id: 'Food', minor: 6000 }],
+    days: 15,
+    totalDays: 30,
+  }, 'USD');
+
+  // 100.00 / 15 days * 30 days = 200.00
+  assert.ok(text.includes('Projected: $200.00 by period end'));
+});
+
+test('renderReport omits the projection once the period is complete', () => {
+  const text = renderReport({
+    label: 'October 2026',
+    expenseMinor: 10000,
+    incomeMinor: 0,
+    count: 2,
+    byCategory: [],
+    days: 31,
+    totalDays: 31,
+  }, 'USD');
+
+  assert.ok(!text.includes('Projected'));
+});
+
+test('renderReport omits the projection when totalDays is missing', () => {
+  const text = renderReport({
+    label: 'Legacy summary',
+    expenseMinor: 5000,
+    incomeMinor: 0,
+    count: 1,
+    byCategory: [],
+    days: 10,
+  }, 'USD');
+
+  assert.ok(!text.includes('Projected'));
+});
+
 test('escapeHtml neutralizes markup characters', () => {
   assert.equal(escapeHtml('<b>a & b</b>'), '&lt;b&gt;a &amp; b&lt;/b&gt;');
   assert.equal(escapeHtml(null), '');

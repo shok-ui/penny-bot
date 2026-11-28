@@ -71,10 +71,12 @@ export function renderCategoryBars(entries, total, currency = 'USD', { maxLabelW
 
 /**
  * Build the full report text for a period summary.
- * summary: { label, expenseMinor, incomeMinor, count, byCategory, days }
+ * summary: { label, expenseMinor, incomeMinor, count, byCategory, days,
+ * totalDays } - `totalDays` is optional; when provided and the period still
+ * has days left, a pace-based end-of-period projection is included.
  */
 export function renderReport(summary, currency = 'USD') {
-  const { label, expenseMinor, incomeMinor, count, byCategory, days } = summary;
+  const { label, expenseMinor, incomeMinor, count, byCategory, days, totalDays } = summary;
   const net = incomeMinor - expenseMinor;
   const netSign = net >= 0 ? '+' : '-';
 
@@ -87,6 +89,14 @@ export function renderReport(summary, currency = 'USD') {
   ];
 
   if (count > 0) {
+    // While the period is still running, extrapolate the current pace so the
+    // user knows where spending is heading (e.g. projected month-end total).
+    if (totalDays && totalDays > days && expenseMinor > 0) {
+      const projected = Math.round((expenseMinor / Math.max(days, 1)) * totalDays);
+      lines.push(
+        `Projected: ${formatMoney(projected, currency)} by period end (current pace)`
+      );
+    }
     const perDay = formatMoney(Math.round(expenseMinor / Math.max(days, 1)), currency);
     lines.push('');
     lines.push(
