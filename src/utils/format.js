@@ -72,11 +72,13 @@ export function renderCategoryBars(entries, total, currency = 'USD', { maxLabelW
 /**
  * Build the full report text for a period summary.
  * summary: { label, expenseMinor, incomeMinor, count, byCategory, days,
- * totalDays } - `totalDays` is optional; when provided and the period still
- * has days left, a pace-based end-of-period projection is included.
+ * totalDays, largest, timezone } - `totalDays` is optional; when provided and
+ * the period still has days left, a pace-based end-of-period projection is
+ * included. `largest` is optional ({ amountMinor, category, occurredAt });
+ * when present, a "Largest expense" headline is rendered.
  */
 export function renderReport(summary, currency = 'USD') {
-  const { label, expenseMinor, incomeMinor, count, byCategory, days, totalDays } = summary;
+  const { label, expenseMinor, incomeMinor, count, byCategory, days, totalDays, largest, timezone } = summary;
   const net = incomeMinor - expenseMinor;
   const netSign = net >= 0 ? '+' : '-';
 
@@ -87,6 +89,19 @@ export function renderReport(summary, currency = 'USD') {
     `Income:   ${formatMoney(incomeMinor, currency)}`,
     `Net:      ${netSign}${formatMoney(Math.abs(net), currency)}`,
   ];
+
+  if (largest && largest.amountMinor > 0) {
+    // The date is rendered in the user's timezone so a late-night purchase
+    // never shows up under the wrong day.
+    const when = new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      timeZone: timezone || 'UTC',
+    }).format(new Date(largest.occurredAt));
+    lines.push(
+      `Largest expense: ${formatMoney(largest.amountMinor, currency)} (${escapeHtml(largest.category || 'Other')}, ${when})`
+    );
+  }
 
   if (count > 0) {
     // While the period is still running, extrapolate the current pace so the

@@ -101,6 +101,12 @@ test('transaction repo lists, aggregates and enforces ownership on delete', asyn
     const last = await repo.findLast(201);
     assert.equal(last.category, 'Transport');
 
+    // Largest expense: highest amount wins, income records are excluded.
+    const biggest = await repo.largestExpense(201, from, to);
+    assert.equal(biggest.amountMinor, 3000);
+    assert.equal(biggest.category, 'Transport');
+    assert.equal((await repo.largestExpense(201, new Date('2026-12-01T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))), null);
+
     const page = await repo.list(201, { limit: 10 });
     assert.equal(page.length, 3);
 

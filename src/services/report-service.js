@@ -11,9 +11,10 @@ export function createReportService({ transactions }) {
    */
   async function getPeriodSummary(userId, period, timezone = 'UTC', now = new Date()) {
     const { from, to, label } = resolveRange(period, timezone, now);
-    const [byCategory, totals] = await Promise.all([
+    const [byCategory, totals, largest] = await Promise.all([
       transactions.expenseTotalsByCategory(userId, from, to),
       transactions.totalsByType(userId, from, to),
+      transactions.largestExpense(userId, from, to),
     ]);
 
     return {
@@ -24,6 +25,14 @@ export function createReportService({ transactions }) {
       incomeMinor: totals.incomeMinor,
       count: totals.count,
       byCategory,
+      largest: largest
+        ? {
+            amountMinor: largest.amountMinor,
+            category: largest.category,
+            occurredAt: largest.occurredAt,
+          }
+        : null,
+      timezone,
       days: elapsedDays(from, to, now),
       totalDays: totalDays(from, to),
     };

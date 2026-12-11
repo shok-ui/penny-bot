@@ -123,6 +123,50 @@ test('renderReport omits the projection when totalDays is missing', () => {
   assert.ok(!text.includes('Projected'));
 });
 
+test('renderReport includes the largest expense headline when present', () => {
+  const text = renderReport({
+    label: 'November 2026',
+    expenseMinor: 10000,
+    incomeMinor: 25000,
+    count: 4,
+    byCategory: [{ _id: 'Transport', minor: 3000 }],
+    days: 15,
+    largest: { amountMinor: 3000, category: 'Transport', occurredAt: new Date('2026-11-12T23:30:00Z') },
+    timezone: 'UTC',
+  }, 'USD');
+
+  assert.ok(text.includes('Largest expense: $30.00 (Transport, Nov 12)'));
+});
+
+test('renderReport renders the largest expense date in the user timezone', () => {
+  // 23:30 UTC on Nov 12 is already Nov 13 in Asia/Tehran.
+  const text = renderReport({
+    label: 'November 2026',
+    expenseMinor: 3000,
+    incomeMinor: 0,
+    count: 1,
+    byCategory: [{ _id: 'Transport', minor: 3000 }],
+    days: 15,
+    largest: { amountMinor: 3000, category: 'Transport', occurredAt: new Date('2026-11-12T23:30:00Z') },
+    timezone: 'Asia/Tehran',
+  }, 'USD');
+
+  assert.ok(text.includes('(Transport, Nov 13)'));
+});
+
+test('renderReport omits the largest expense when absent', () => {
+  const text = renderReport({
+    label: 'November 2026',
+    expenseMinor: 10000,
+    incomeMinor: 0,
+    count: 2,
+    byCategory: [],
+    days: 15,
+  }, 'USD');
+
+  assert.ok(!text.includes('Largest expense'));
+});
+
 test('escapeHtml neutralizes markup characters', () => {
   assert.equal(escapeHtml('<b>a & b</b>'), '&lt;b&gt;a &amp; b&lt;/b&gt;');
   assert.equal(escapeHtml(null), '');

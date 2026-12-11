@@ -86,7 +86,9 @@ export function createTransactionRepo(collections) {
       .toArray();
   }
 
-  /** Aggregated { expenseMinor, incomeMinor, count } totals for a period. */
+  /**
+   * Aggregated { expenseMinor, incomeMinor, count } totals for a period.
+   */
   async function totalsByType(userId, from, to) {
     const rows = await transactions
       .aggregate([
@@ -110,5 +112,17 @@ export function createTransactionRepo(collections) {
     return totals;
   }
 
-  return { insert, list, search, count, findLast, deleteById, expenseTotalsByCategory, totalsByType };
+  /**
+   * The single largest expense in a period, or null when the period has no
+   * expenses. Ties are broken by the newer transaction so the reported date
+   * is stable and predictable.
+   */
+  async function largestExpense(userId, from, to) {
+    return transactions.findOne(
+      { userId, type: 'expense', occurredAt: { $gte: from, $lte: to } },
+      { sort: { amountMinor: -1, occurredAt: -1 } }
+    );
+  }
+
+  return { insert, list, search, count, findLast, deleteById, expenseTotalsByCategory, totalsByType, largestExpense };
 }
